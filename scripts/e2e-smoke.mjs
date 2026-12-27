@@ -1,7 +1,8 @@
+import { existsSync } from "node:fs";
 // Quick end-to-end walk: sign up → onboarding → dashboard → cycle → log a day. Screenshots in /tmp/shots.
 import { chromium } from "@playwright/test";
 const base = process.env.BASE ?? "http://localhost:3000";
-const browser = await chromium.launch({ executablePath: "/usr/bin/google-chrome", args: ["--enable-unsafe-swiftshader", "--use-angle=swiftshader", "--no-sandbox"] });
+const browser = await chromium.launch({ executablePath: process.env.CHROME_PATH ?? (existsSync("/usr/bin/google-chrome") ? "/usr/bin/google-chrome" : undefined), args: ["--enable-unsafe-swiftshader", "--use-angle=swiftshader", "--no-sandbox"] });
 const context = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true });
 const page = await context.newPage();
 const errors = [];

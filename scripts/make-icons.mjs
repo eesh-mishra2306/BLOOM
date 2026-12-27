@@ -1,6 +1,6 @@
 // Renders BLOOM's app icons to PNG with the system Chrome (no image libraries needed).
 import { chromium } from "@playwright/test";
-import { mkdirSync } from "node:fs";
+import { existsSync, mkdirSync } from "node:fs";
 
 const petal = (fill) =>
   [0, 72, 144, 216, 288]
@@ -15,7 +15,7 @@ const icon = (size, { bg = "#fff0f5", maskable = false, mono = false } = {}) => 
 };
 
 mkdirSync("public/icons", { recursive: true });
-const browser = await chromium.launch({ executablePath: "/usr/bin/google-chrome", args: ["--no-sandbox"] });
+const browser = await chromium.launch({ executablePath: process.env.CHROME_PATH ?? (existsSync("/usr/bin/google-chrome") ? "/usr/bin/google-chrome" : undefined), args: ["--no-sandbox"] });
 const page = await browser.newPage();
 for (const [name, size, opts] of [
   ["icon-192.png", 192, {}],

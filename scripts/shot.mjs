@@ -1,3 +1,4 @@
+import { existsSync } from "node:fs";
 // Usage: node scripts/shot.mjs <url> <out.png> [--mobile] [--prefs '{"theme":"dark"}'] [--wait ms] [--full]
 import { chromium } from "@playwright/test";
 
@@ -13,7 +14,7 @@ const wait = Number(opt("--wait") ?? 1200);
 const cookie = opt("--cookie");
 
 const browser = await chromium.launch({
-  executablePath: "/usr/bin/google-chrome",
+  executablePath: process.env.CHROME_PATH ?? (existsSync("/usr/bin/google-chrome") ? "/usr/bin/google-chrome" : undefined),
   args: ["--enable-unsafe-swiftshader", "--use-angle=swiftshader", "--ignore-gpu-blocklist", "--no-sandbox"],
 });
 const context = await browser.newContext(
